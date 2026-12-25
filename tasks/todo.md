@@ -4,8 +4,8 @@ Tick a task only after its check has passed.
 
 ## Stage 1: Foundation
 
-- [ ] 1. Repository, spec and tracker. Check: the files are readable on GitHub
-- [ ] 2. Next.js, TypeScript and linting. Check: lint, type check and build pass
+- [x] 1. Repository, spec and tracker. Check: the files are readable on GitHub
+- [x] 2. Next.js, TypeScript and linting. Check: lint, type check and build pass
 - [ ] 3. First automated checks. Check: a deliberate mistake is blocked
 - [ ] 4. Design tokens and fonts. Check: compared with the Foundations board
 - [ ] **Checkpoint:** Areesha approves stage 1
