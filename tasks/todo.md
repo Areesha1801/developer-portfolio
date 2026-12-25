@@ -11,7 +11,7 @@ Tick a task only after its check has passed and the [shared rules](plan.md#how-w
   - `npm test` runs one real Vitest test
   - Check: a pull request with a deliberate type error turns red, then green when fixed
   - Files: `.github/workflows/ci.yml`, `vitest.config.mts`, `package.json`, one test
-- [ ] **3b. Browser tests** (S, after 3a)
+- [x] **3b. Browser tests** (S, after 3a)
   - `npm run test:e2e` opens the built home page in Chromium and finds the heading
   - The same test runs in the workflow, and a failed run keeps its report
   - Check: renaming the heading makes the test fail
