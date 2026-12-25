@@ -10,7 +10,7 @@ Tick a task only after its check has passed and the [shared rules](plan.md#how-w
   - A GitHub Actions workflow runs lint, type check, unit tests and build on Node.js 24
   - `npm test` runs one real Vitest test
   - Check: a pull request with a deliberate type error turns red, then green when fixed
-  - Files: `.github/workflows/ci.yml`, `vitest.config.ts`, `package.json`, one test
+  - Files: `.github/workflows/ci.yml`, `vitest.config.mts`, `package.json`, one test
 - [ ] **3b. Browser tests** (S, after 3a)
   - `npm run test:e2e` opens the built home page in Chromium and finds the heading
   - The same test runs in the workflow, and a failed run keeps its report
