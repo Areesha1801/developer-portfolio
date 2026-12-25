@@ -6,7 +6,7 @@ Tick a task only after its check has passed and the [shared rules](plan.md#how-w
 
 - [x] **1. Repository, spec and tracker**
 - [x] **2. Next.js, TypeScript and linting**
-- [ ] **3a. Checks on every pull request** (M, after 2)
+- [x] **3a. Checks on every pull request** (M, after 2)
   - A GitHub Actions workflow runs lint, type check, unit tests and build on Node.js 24
   - `npm test` runs one real Vitest test
   - Check: a pull request with a deliberate type error turns red, then green when fixed
