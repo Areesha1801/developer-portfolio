@@ -13,7 +13,7 @@ npm ci        # install the exact versions in package-lock.json
 npm run dev   # then open http://localhost:3000
 ```
 
-Before each commit, run `npm run lint`, `npm run typecheck` and `npm run build`.
+Before each commit, run `npm run lint`, `npm run typecheck`, `npm test` and `npm run build`. GitHub runs the same four checks on every pull request.
 
 ## Documents
 

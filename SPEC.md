@@ -42,7 +42,7 @@ Errors have one shape: `{ "error": { "code": "...", "message": "..." } }`. Only 
 
 ## Commands
 
-Available from task 2, except `test` and `test:e2e`, which arrive with the first tests.
+Available from task 2, except `test`, which arrives with task 3a, and `test:e2e`, which arrives with task 3b.
 
 ```
 npm run dev         run the site locally
