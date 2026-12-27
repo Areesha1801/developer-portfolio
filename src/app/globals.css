@@ -27,8 +27,11 @@
   /*
    * Type sizes, in rem so they follow the visitor's own text size (1rem is normally 16px).
    * clamp(smallest, preferred, largest) lets a heading grow with the page width.
+   * Zooming in narrows the page, which pulls a heading back to its smallest size. Keep largest
+   * at most 2.5 times smallest, so 500% zoom still doubles it (WCAG 1.4.4: 5 / 2.5 = 2).
+   * That is why display stops at 135px, not at the 168px on the Foundations board.
    */
-  --text-display: clamp(3.375rem, 12.4vw, 10.5rem); /* 54 to 168px */
+  --text-display: clamp(3.375rem, 12.4vw, 8.4375rem); /* 54 to 135px */
   --text-display--line-height: 0.94;
   --text-display--letter-spacing: -0.045em;
   --text-display--font-weight: 700;
