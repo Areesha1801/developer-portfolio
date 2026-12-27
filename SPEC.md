@@ -6,7 +6,7 @@ Approved 25 December 2026. Change this file first when a decision changes.
 
 A recruiter can see who Areesha is, what they built and how to reach them within a minute, on any device. The project also shows that Areesha can build, test, deploy and maintain a complete web application with AI assistance.
 
-The [approved design](https://claude.ai/artifact/BC6exHaXJXyEs6ST2eNKZy) is the visual source of truth.
+The [approved design](https://claude.ai/artifact/BC6exHaXJXyEs6ST2eNKZy) is the visual source of truth, with one exception: the large name stops growing at 135 px instead of 168 px, so that zooming in can still double its size (WCAG 2.2, 1.4.4).
 
 ## Success criteria
 

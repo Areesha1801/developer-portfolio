@@ -38,9 +38,9 @@ test("both fonts load from our own site", async ({ page, baseURL }) => {
 
 for (const { width, display, h1, h2 } of [
   { width: 390, display: 54, h1: 44, h2: 38 },
-  { width: 1440, display: 168, h1: 100, h2: 60 },
+  { width: 1440, display: 135, h1: 100, h2: 60 },
 ]) {
-  test(`heading sizes reach the design's limits at ${width} px`, async ({ page }) => {
+  test(`heading sizes reach their limits at ${width} px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
     await addToPage(
@@ -55,6 +55,83 @@ for (const { width, display, h1, h2 } of [
     await expect(page.getByTestId("h2")).toHaveCSS("font-size", `${h2}px`);
   });
 }
+
+// Browser zoom makes the page behave like a narrower window, drawn larger.
+// WCAG 2.2 (1.4.4) needs text to reach twice its size. 5 is the 500% limit in Chrome, Edge and Firefox.
+const maxZoom = 5;
+
+for (const width of [1280, 1440, 1920]) {
+  test(`headings can be zoomed to twice their size at ${width} px`, async ({ page }) => {
+    await page.goto("/");
+
+    for (const name of ["display", "h1", "h2"]) {
+      await addToPage(page, `<p data-testid="${name}" style="font-size: var(--text-${name})">Text</p>`);
+      const fontSizeAt = async (windowWidth: number): Promise<number> => {
+        await page.setViewportSize({ width: windowWidth, height: 900 });
+        return page
+          .getByTestId(name)
+          .evaluate((element) => parseFloat(getComputedStyle(element).fontSize));
+      };
+
+      const normalSize = await fontSizeAt(width);
+      const zoomedSize = (await fontSizeAt(width / maxZoom)) * maxZoom;
+      expect(zoomedSize / normalSize, `growth of ${name}`).toBeGreaterThanOrEqual(2);
+    }
+  });
+}
+
+// Copied from the Foundations board, so a value changed by mistake in globals.css fails here.
+const designColours = {
+  bg: "#fbfbfc",
+  surface: "#e9ecf1",
+  line: "#dadde3",
+  "line-strong": "#b9bfca",
+  text: "#12151c",
+  "text-soft": "#3b414d",
+  "text-muted": "#565d6b",
+  accent: "#1d3fd8",
+  "accent-hover": "#142da3",
+  "dark-line": "#4a5160",
+  "dark-muted": "#c3c8d2",
+  "dark-accent": "#afc0ff",
+};
+
+const designSpacing = {
+  "space-1": "4px",
+  "space-2": "8px",
+  "space-3": "12px",
+  "space-4": "16px",
+  "space-5": "24px",
+  "space-6": "32px",
+  "space-7": "48px",
+  "space-8": "72px",
+  "space-9": "96px",
+  "space-10": "136px",
+};
+
+// Reads the tokens from the built CSS. A missing token fails the test too.
+async function readTokens(page: Page, prefix: string): Promise<Record<string, string>> {
+  return page.evaluate((start) => {
+    const styles = getComputedStyle(document.documentElement);
+    return Object.fromEntries(
+      [...styles]
+        .filter((name) => name.startsWith(start))
+        .map((name) => [name.slice(start.length), styles.getPropertyValue(name).trim()]),
+    );
+  }, prefix);
+}
+
+test("colours match the design", async ({ page }) => {
+  await page.goto("/");
+
+  expect(await readTokens(page, "--color-")).toMatchObject(designColours);
+});
+
+test("spacing matches the design", async ({ page }) => {
+  await page.goto("/");
+
+  expect(await readTokens(page, "--spacing-")).toEqual(designSpacing);
+});
 
 test("links and buttons show the focus ring when reached by keyboard", async ({ page }) => {
   await page.goto("/");
