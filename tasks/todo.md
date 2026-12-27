@@ -32,7 +32,7 @@ Tick a task only after its check has passed and the [shared rules](plan.md#how-w
   - The footer shows only contact details that exist
   - Check: browser test at 390 and 1440 px, including keyboard use
   - Files: `SiteHeader.tsx`, `ContactFooter.tsx`, `src/content/profile.ts`, one browser test
-- [ ] **6. Content files and their rules** (M, after 5)
+- [x] **6. Content files and their rules** (M, after 5)
   - Zod describes a profile and a project, and the ordering system is the first project file
   - Tests reject a bracketed placeholder, a bad link, a repeated address and an image without alt text
   - Check: a deliberate placeholder fails `npm test`
