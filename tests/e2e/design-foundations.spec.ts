@@ -134,7 +134,7 @@ test("spacing matches the design", async ({ page }) => {
 });
 
 test("links and buttons show the focus ring when reached by keyboard", async ({ page }) => {
-  // At phone width the page starts with a link and then the Menu button.
+  // At phone width the page starts with "Skip to content", the name and the Menu button.
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   const header = page.getByRole("banner");
@@ -143,6 +143,7 @@ test("links and buttons show the focus ring when reached by keyboard", async ({ 
   const blue = "rgb(29, 63, 216)";
   const white = "rgb(255, 255, 255)";
   for (const { control, colour } of [
+    { control: page.getByRole("link", { name: "Skip to content" }), colour: blue },
     { control: header.getByRole("link"), colour: blue },
     { control: header.getByRole("button"), colour: blue },
     // The footer is dark, so its ring is white.

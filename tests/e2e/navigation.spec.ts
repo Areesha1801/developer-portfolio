@@ -26,7 +26,8 @@ test.describe("on a laptop, 1440 px", () => {
   test("the keyboard continues from the chosen section", async ({ page }) => {
     await page.goto("/");
 
-    // The first stop is the name, then the five links in order.
+    // The first two stops are "Skip to content" and the name, then the five links in order.
+    await page.keyboard.press("Tab");
     await page.keyboard.press("Tab");
     for (const name of sections) {
       await page.keyboard.press("Tab");
@@ -47,7 +48,7 @@ test.describe("on a laptop, 1440 px", () => {
 
     await expect(page.getByRole("heading", { level: 1 })).toBeInViewport();
     await page.keyboard.press("Tab");
-    await expect(mainNav(page).getByRole("link").first()).toBeFocused();
+    await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
   });
 });
 
@@ -124,6 +125,8 @@ test.describe("on a phone, 390 px", () => {
     await page.goto("/");
     const menu = mainNav(page).getByRole("button");
 
+    // Past "Skip to content" and the name.
+    await page.keyboard.press("Tab");
     await page.keyboard.press("Tab");
     await page.keyboard.press("Tab");
     await expect(menu).toBeFocused();
