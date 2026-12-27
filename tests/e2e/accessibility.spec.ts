@@ -2,8 +2,14 @@ import { expect, test, type Page } from "@playwright/test";
 
 const skipLink = (page: Page) => page.getByRole("link", { name: "Skip to content" });
 
-// The second address shows the "not found" page, which must have the link too.
-for (const path of ["/", "/no-such-page"]) {
+const viewProjects = (page: Page) => page.getByRole("link", { name: "View projects" });
+const firstFooterLink = (page: Page) => page.getByRole("contentinfo").getByRole("link").first();
+
+for (const { path, nextStop } of [
+  { path: "/", nextStop: viewProjects },
+  // The "not found" page must have the link too. Its content has no links, so the footer is next.
+  { path: "/no-such-page", nextStop: firstFooterLink },
+]) {
   test(`the first Tab on ${path} offers a way past the header`, async ({ page }) => {
     await page.goto(path);
     await expect(skipLink(page)).not.toBeInViewport();
@@ -16,9 +22,9 @@ for (const path of ["/", "/no-such-page"]) {
     await expect(page).toHaveURL(`${path}#content`);
     await expect(skipLink(page)).not.toBeInViewport();
 
-    // The next stop is past the header: the content has no links yet, so it is the footer.
+    // The next stop is past the header.
     await page.keyboard.press("Tab");
-    await expect(page.getByRole("contentinfo").getByRole("link").first()).toBeFocused();
+    await expect(nextStop(page)).toBeFocused();
   });
 }
 

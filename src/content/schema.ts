@@ -22,6 +22,9 @@ const githubLink = link(/^github\.com$/, "github.com");
 // strictObject also rejects names it does not know, which catches spelling mistakes.
 export const profileSchema = z.strictObject({
   name: text,
+  // The short line under the name, and the paragraph that follows it.
+  headline: text,
+  introduction: text,
   github: githubLink,
   // Optional: the footer leaves a row out until its value is filled in.
   email: z.email().optional(),

@@ -37,7 +37,7 @@ Tick a task only after its check has passed and the [shared rules](plan.md#how-w
   - Tests reject a bracketed placeholder, a bad link, a repeated address and an image without alt text
   - Check: a deliberate placeholder fails `npm test`
   - Files: `src/content/schema.ts`, `src/content/projects/`, `src/content/profile.ts`, tests
-- [ ] **7a. Introduction and project list** (S, after 6)
+- [x] **7a. Introduction and project list** (S, after 6)
   - Name, introduction and both buttons match the design; Download CV stays out until the PDF exists
   - Each row of the project list jumps to its card
   - Check: compared with the design at 390, 834 and 1440 px

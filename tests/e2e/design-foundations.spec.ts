@@ -146,6 +146,8 @@ test("links and buttons show the focus ring when reached by keyboard", async ({ 
     { control: page.getByRole("link", { name: "Skip to content" }), colour: blue },
     { control: header.getByRole("link"), colour: blue },
     { control: header.getByRole("button"), colour: blue },
+    { control: page.getByRole("link", { name: "View projects" }), colour: blue },
+    { control: page.getByRole("link", { name: "Produce ordering system" }), colour: blue },
     // The footer is dark, so its ring is white.
     { control: footer.getByRole("link").first(), colour: white },
   ]) {
