@@ -63,7 +63,10 @@ test("links and buttons show the focus ring when reached by keyboard", async ({ 
   for (const control of [page.getByRole("link"), page.getByRole("button")]) {
     await page.keyboard.press("Tab");
     await expect(control).toBeFocused();
-    await expect(control).toHaveCSS("outline", "3px solid rgb(29, 63, 216)");
+    // Checked one by one, because browsers list the parts of "outline" in different orders.
+    await expect(control).toHaveCSS("outline-width", "3px");
+    await expect(control).toHaveCSS("outline-style", "solid");
+    await expect(control).toHaveCSS("outline-color", "rgb(29, 63, 216)");
     await expect(control).toHaveCSS("outline-offset", "3px");
   }
 });
