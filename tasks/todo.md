@@ -16,7 +16,7 @@ Tick a task only after its check has passed and the [shared rules](plan.md#how-w
   - The same test runs in the workflow, and a failed run keeps its report
   - Check: renaming the heading makes the test fail
   - Files: `playwright.config.ts`, `tests/e2e/home.spec.ts`, `ci.yml`
-- [ ] **4. Design tokens and fonts** (S, after 3b)
+- [x] **4. Design tokens and fonts** (S, after 3b)
   - Colours, type sizes, spacing, corners and motion from the Foundations board exist as named Tailwind tokens
   - Schibsted Grotesk and IBM Plex Mono are served from our own site, not from Google
   - Links and buttons show the design's focus ring, and Reduce Motion stops all movement

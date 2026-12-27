@@ -1,1 +1,120 @@
 @import "tailwindcss";
+
+/*
+ * Design tokens from the Foundations board of the approved design.
+ * Each one becomes a Tailwind class: --color-accent gives text-accent and bg-accent.
+ * "static" keeps every token in the CSS, even before a page uses it.
+ */
+@theme static {
+  /* Fonts, loaded in layout.tsx */
+  --font-sans: var(--font-schibsted-grotesk), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), monospace;
+
+  /* Colours */
+  --color-bg: #fbfbfc;
+  --color-surface: #e9ecf1;
+  --color-line: #dadde3;
+  --color-line-strong: #b9bfca;
+  --color-text: #12151c;
+  --color-text-soft: #3b414d;
+  --color-text-muted: #565d6b;
+  --color-accent: #1d3fd8;
+  --color-accent-hover: #142da3;
+  --color-dark-line: #4a5160;
+  --color-dark-muted: #c3c8d2;
+  --color-dark-accent: #afc0ff;
+
+  /*
+   * Type sizes, in rem so they follow the visitor's own text size (1rem is normally 16px).
+   * clamp(smallest, preferred, largest) lets a heading grow with the page width.
+   */
+  --text-display: clamp(3.375rem, 12.4vw, 10.5rem); /* 54 to 168px */
+  --text-display--line-height: 0.94;
+  --text-display--letter-spacing: -0.045em;
+  --text-display--font-weight: 700;
+
+  --text-h1: clamp(2.75rem, 7.4vw, 6.25rem); /* 44 to 100px */
+  --text-h1--line-height: 0.98;
+  --text-h1--letter-spacing: -0.042em;
+  --text-h1--font-weight: 700;
+
+  --text-h2: clamp(2.375rem, 4.6vw, 3.75rem); /* 38 to 60px */
+  --text-h2--line-height: 1.02;
+  --text-h2--letter-spacing: -0.035em;
+  --text-h2--font-weight: 700;
+
+  --text-h3: 1.75rem; /* 28px */
+  --text-h3--line-height: 1.15;
+  --text-h3--letter-spacing: -0.025em;
+  --text-h3--font-weight: 700;
+
+  --text-lead: 1.25rem; /* 20px */
+  --text-lead--line-height: 1.5;
+  --text-lead--font-weight: 400;
+
+  --text-body: 1.125rem; /* 18px */
+  --text-body--line-height: 1.55;
+  --text-body--font-weight: 400;
+
+  --text-meta: 1rem; /* 16px */
+  --text-meta--line-height: 1.5;
+  --text-meta--font-weight: 500;
+
+  /*
+   * Spacing, used as p-space-5 or gap-space-5. The "space-" part matters:
+   * Tailwind's own p-5 is 20px, while the design's space-5 is 24px.
+   */
+  --spacing-space-1: 4px;
+  --spacing-space-2: 8px;
+  --spacing-space-3: 12px;
+  --spacing-space-4: 16px;
+  --spacing-space-5: 24px;
+  --spacing-space-6: 32px;
+  --spacing-space-7: 48px;
+  --spacing-space-8: 72px;
+  --spacing-space-9: 96px;
+  --spacing-space-10: 136px;
+
+  /* Corners */
+  --radius-control: 6px;
+  --radius-chip: 4px;
+  --radius-panel: 12px;
+
+  /* Motion. Classes such as transition-colors use the fast setting by default. */
+  --transition-duration-fast: 160ms;
+  --default-transition-duration: var(--transition-duration-fast);
+  --default-transition-timing-function: ease;
+  --animate-order: order-travel 1.6s cubic-bezier(0.6, 0, 0.2, 1) 3;
+
+  /* The dot that travels between the two phones */
+  @keyframes order-travel {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(84px);
+    }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-bg font-sans text-body text-text;
+  }
+
+  /* Shows which link or button the keyboard is on. */
+  a:focus-visible,
+  button:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
