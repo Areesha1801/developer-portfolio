@@ -72,6 +72,54 @@ test.describe("on a phone, 390 px", () => {
     await expect(sectionLink(page, "Projects")).toBeHidden();
   });
 
+  test("pressing the button again closes the menu", async ({ page }) => {
+    await page.goto("/");
+    const menu = mainNav(page).getByRole("button");
+
+    await menu.click();
+    await expect(sectionLink(page, "Projects")).toBeVisible();
+    await menu.click();
+
+    await expect(menu).toHaveText("Menu");
+    await expect(menu).toHaveAttribute("aria-expanded", "false");
+    await expect(sectionLink(page, "Projects")).toBeHidden();
+  });
+
+  test("choosing the name closes the menu", async ({ page }) => {
+    await page.goto("/");
+    const menu = mainNav(page).getByRole("button");
+
+    await menu.click();
+    await expect(sectionLink(page, "Projects")).toBeVisible();
+    await sectionLink(page, "Areesha Asif").click();
+
+    await expect(menu).toHaveAttribute("aria-expanded", "false");
+    await expect(sectionLink(page, "Projects")).toBeHidden();
+  });
+
+  test("the button tells screen readers which list it opens", async ({ page }) => {
+    await page.goto("/");
+    const menu = mainNav(page).getByRole("button");
+    await menu.click();
+
+    const listId = await menu.getAttribute("aria-controls");
+    await expect(page.locator(`[id="${listId}"]`).getByRole("link")).toHaveText(sections);
+  });
+
+  test("Escape leaves the keyboard where it is while the menu is closed", async ({ page }) => {
+    await page.goto("/");
+    const menu = mainNav(page).getByRole("button");
+    // Opened and closed first, so a leftover Escape listener would be noticed.
+    await menu.click();
+    await menu.click();
+    const footerLink = page.getByRole("contentinfo").getByRole("link").first();
+    await footerLink.focus();
+
+    await page.keyboard.press("Escape");
+
+    await expect(footerLink).toBeFocused();
+  });
+
   test("the menu works with the keyboard alone", async ({ page }) => {
     await page.goto("/");
     const menu = mainNav(page).getByRole("button");
@@ -111,6 +159,29 @@ test("the menu button is used up to 680 px, and the links from 681 px", async ({
   await expect(mainNav(page).getByRole("button")).toBeHidden();
   await expect(sectionLink(page, "Projects")).toBeVisible();
 });
+
+test("header links also work from another page", async ({ page }) => {
+  // The "not found" page is the only other page so far.
+  await page.goto("/no-such-page");
+  await sectionLink(page, "Skills").click();
+
+  await expect(page).toHaveURL("/#skills");
+  await expect(sectionHeading(page, "Skills")).toBeInViewport();
+});
+
+// 320 px is the narrowest phone, and 681 px is the narrowest page with all links in one row.
+for (const width of [320, 390, 681, 1440]) {
+  test(`nothing scrolls sideways at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/");
+    const menu = mainNav(page).getByRole("button");
+    if (await menu.isVisible()) await menu.click();
+    await expect(sectionLink(page, "Contact")).toBeVisible();
+
+    const pageWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(pageWidth).toBeLessThanOrEqual(width);
+  });
+}
 
 test("the footer links to Areesha's GitHub profile", async ({ page }) => {
   await page.goto("/");
