@@ -30,3 +30,19 @@ test("email and LinkedIn appear once they are filled in", () => {
   expect(html).toContain('href="https://www.linkedin.com/in/example/"');
   expect(html).toContain(">linkedin.com/in/example<");
 });
+
+test("one missing detail does not hide the other", () => {
+  const onlyEmail = renderToStaticMarkup(
+    <ContactFooter profile={{ name: "Sample Name", github, email: "name@example.com" }} />,
+  );
+  expect(onlyEmail).toContain('href="mailto:name@example.com"');
+  expect(onlyEmail).not.toContain("LinkedIn");
+
+  const onlyLinkedIn = renderToStaticMarkup(
+    <ContactFooter
+      profile={{ name: "Sample Name", github, linkedIn: "https://www.linkedin.com/in/example/" }}
+    />,
+  );
+  expect(onlyLinkedIn).toContain('href="https://www.linkedin.com/in/example/"');
+  expect(onlyLinkedIn).not.toContain("Email");
+});
