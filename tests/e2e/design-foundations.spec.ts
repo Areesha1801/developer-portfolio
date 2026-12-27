@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 // These tests check CSS only. Without scripts, React cannot remove what they add.
 test.use({ javaScriptEnabled: false });
 
-// The home page has no links or buttons yet, so each test adds what it needs.
+// Adds an example of a token that the home page does not use yet.
 async function addToPage(page: Page, html: string): Promise<void> {
   await page.evaluate((markup) => {
     document.querySelector("main")?.insertAdjacentHTML("beforeend", markup);
@@ -134,16 +134,26 @@ test("spacing matches the design", async ({ page }) => {
 });
 
 test("links and buttons show the focus ring when reached by keyboard", async ({ page }) => {
+  // At phone width the page starts with a link and then the Menu button.
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  await addToPage(page, `<a href="#top">Link</a> <button type="button">Button</button>`);
+  const header = page.getByRole("banner");
+  const footer = page.getByRole("contentinfo");
 
-  for (const control of [page.getByRole("link"), page.getByRole("button")]) {
+  const blue = "rgb(29, 63, 216)";
+  const white = "rgb(255, 255, 255)";
+  for (const { control, colour } of [
+    { control: header.getByRole("link"), colour: blue },
+    { control: header.getByRole("button"), colour: blue },
+    // The footer is dark, so its ring is white.
+    { control: footer.getByRole("link").first(), colour: white },
+  ]) {
     await page.keyboard.press("Tab");
     await expect(control).toBeFocused();
     // Checked one by one, because browsers list the parts of "outline" in different orders.
     await expect(control).toHaveCSS("outline-width", "3px");
     await expect(control).toHaveCSS("outline-style", "solid");
-    await expect(control).toHaveCSS("outline-color", "rgb(29, 63, 216)");
+    await expect(control).toHaveCSS("outline-color", colour);
     await expect(control).toHaveCSS("outline-offset", "3px");
   }
 });

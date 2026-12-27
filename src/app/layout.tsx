@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Schibsted_Grotesk } from "next/font/google";
 import { ContactFooter } from "@/components/ContactFooter";
+import { SiteHeader } from "@/components/SiteHeader";
 import { profile } from "@/content/profile";
 import "./globals.css";
 
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${schibstedGrotesk.variable} ${ibmPlexMono.variable}`}>
       <body id="top">
+        <SiteHeader name={profile.name} />
         {children}
         <ContactFooter profile={profile} />
       </body>
