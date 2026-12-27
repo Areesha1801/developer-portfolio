@@ -95,6 +95,7 @@ Tick a task only after its check has passed and the [shared rules](plan.md#how-w
 ## Stage 4: Quality
 
 - [ ] **14. Accessibility** (S, after 13)
+  - The "Skip to content" link, added early after the task 5 review, works on every page
   - Automated scans of every page find no WCAG 2.2 AA violations, with the phone menu open and closed
   - Adds one development package, `@axe-core/playwright`
   - Check: the scan in the workflow, and a keyboard pass by Areesha
