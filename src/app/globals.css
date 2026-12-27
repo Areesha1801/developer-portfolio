@@ -121,6 +121,13 @@
     @apply bg-bg font-sans text-body text-text;
   }
 
+  /* A word wider than the page, such as "Experience" at 200% text size, breaks onto a new line. */
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: break-word;
+  }
+
   /* Shows which link or button the keyboard is on. Dark areas set --focus-ring to white. */
   a:focus-visible,
   button:focus-visible {
