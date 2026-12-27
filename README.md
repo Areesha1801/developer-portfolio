@@ -2,7 +2,7 @@
 
 The personal portfolio of Areesha Asif: a Next.js and TypeScript web application with a small API that reads repository data from GitHub.
 
-**Status:** Stage 1 of 5, foundation. The app runs, but the pages are not built yet.
+**Status:** Stage 2 of 5, pages. The header, phone menu and contact footer work, and the sections between them are still empty.
 
 ## Run it locally
 

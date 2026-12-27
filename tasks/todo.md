@@ -22,11 +22,11 @@ Tick a task only after its check has passed and the [shared rules](plan.md#how-w
   - Links and buttons show the design's focus ring, and Reduce Motion stops all movement
   - Check: compared with the Foundations board at 390, 834 and 1440 px
   - Files: `src/app/globals.css`, `src/app/layout.tsx`
-- [ ] **Checkpoint:** all checks are green, and Areesha approves stage 1
+- [x] **Checkpoint:** all checks are green, and Areesha approves stage 1
 
 ## Stage 2: Pages
 
-- [ ] **5. Header, phone menu and contact footer** (M, after 4)
+- [x] **5. Header, phone menu and contact footer** (M, after 4)
   - Header links go to Projects, Skills, Experience, About and Contact
   - Up to 680 px, Menu opens the list, reports its state to screen readers, and closes on a choice or Escape
   - The footer shows only contact details that exist
