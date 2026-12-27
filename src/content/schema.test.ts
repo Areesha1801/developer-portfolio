@@ -10,7 +10,12 @@ const project: Project = {
   repositories: [{ label: "Repository", url: "https://github.com/example/sample" }],
 };
 
-const profile: Profile = { name: "Sample Name", github: "https://github.com/example" };
+const profile: Profile = {
+  name: "Sample Name",
+  headline: "Sample developer",
+  introduction: "One sentence about the person.",
+  github: "https://github.com/example",
+};
 
 // The place of every broken rule, such as "repositories.0.url". Empty when the content is fine.
 function problems(
@@ -60,6 +65,8 @@ test.each([
 
 test.each([
   ["name", { name: "[YOUR NAME]" }],
+  ["headline", { headline: "[JOB TITLE]" }],
+  ["introduction", { introduction: "I build [what you build]." }],
   ["email", { email: "[YOUR EMAIL]" }],
   ["linkedIn", { linkedIn: "https://www.linkedin.com/in/[YOU]" }],
   ["github", { github: "https://github.com/[YOU]" }],
@@ -99,6 +106,10 @@ test.each(["", "name", "name@example", "mailto:name@example.com"])(
 
 test("text that is missing or only spaces is rejected", () => {
   expect(problems(profileSchema, { ...profile, name: "  " })).toEqual(["name"]);
+  expect(problems(profileSchema, { ...profile, headline: "" })).toEqual(["headline"]);
+  expect(problems(profileSchema, { ...profile, introduction: undefined })).toEqual([
+    "introduction",
+  ]);
   expect(problems(projectSchema, { ...project, title: "" })).toEqual(["title"]);
   expect(problems(projectSchema, { ...project, summary: undefined })).toEqual(["summary"]);
   expect(problems(projectSchema, { ...project, technologies: [] })).toEqual(["technologies"]);

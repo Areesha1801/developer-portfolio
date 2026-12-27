@@ -1,19 +1,24 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
+import type { Profile } from "@/content/schema";
 import { ContactFooter } from "./ContactFooter";
 
 const github = "https://github.com/example";
+const profile: Profile = {
+  name: "Sample Name",
+  headline: "Sample developer",
+  introduction: "One sentence about the person.",
+  github,
+};
 
 test("the footer shows the year it is given", () => {
-  const html = renderToStaticMarkup(
-    <ContactFooter year="2031" profile={{ name: "Sample Name", github }} />,
-  );
+  const html = renderToStaticMarkup(<ContactFooter year="2031" profile={profile} />);
 
   expect(html).toContain("<p>Sample Name, 2031</p>");
 });
 
 test("contact details that do not exist are left out", () => {
-  const html = renderToStaticMarkup(<ContactFooter year="2031" profile={{ name: "Sample Name", github }} />);
+  const html = renderToStaticMarkup(<ContactFooter year="2031" profile={profile} />);
 
   expect(html).toContain(`href="${github}"`);
   expect(html).toContain("github.com/example");
@@ -26,8 +31,7 @@ test("email and LinkedIn appear once they are filled in", () => {
     <ContactFooter
       year="2031"
       profile={{
-        name: "Sample Name",
-        github,
+        ...profile,
         email: "name@example.com",
         linkedIn: "https://www.linkedin.com/in/example/",
       }}
@@ -42,10 +46,7 @@ test("email and LinkedIn appear once they are filled in", () => {
 
 test("one missing detail does not hide the other", () => {
   const onlyEmail = renderToStaticMarkup(
-    <ContactFooter
-      year="2031"
-      profile={{ name: "Sample Name", github, email: "name@example.com" }}
-    />,
+    <ContactFooter year="2031" profile={{ ...profile, email: "name@example.com" }} />,
   );
   expect(onlyEmail).toContain('href="mailto:name@example.com"');
   expect(onlyEmail).not.toContain("LinkedIn");
@@ -53,7 +54,7 @@ test("one missing detail does not hide the other", () => {
   const onlyLinkedIn = renderToStaticMarkup(
     <ContactFooter
       year="2031"
-      profile={{ name: "Sample Name", github, linkedIn: "https://www.linkedin.com/in/example/" }}
+      profile={{ ...profile, linkedIn: "https://www.linkedin.com/in/example/" }}
     />,
   );
   expect(onlyLinkedIn).toContain('href="https://www.linkedin.com/in/example/"');
