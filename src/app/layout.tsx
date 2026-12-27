@@ -30,7 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body id="top">
         <SiteHeader name={profile.name} />
         {children}
-        <ContactFooter profile={profile} />
+        <ContactFooter profile={profile} year={process.env.BUILD_YEAR} />
       </body>
     </html>
   );

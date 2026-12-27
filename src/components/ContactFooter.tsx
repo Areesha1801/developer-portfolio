@@ -22,7 +22,9 @@ function ContactRow({ label, value, href }: ContactRowProps): ReactNode {
   );
 }
 
-export function ContactFooter({ profile }: { profile: Profile }): ReactNode {
+type ContactFooterProps = { profile: Profile; year: string | undefined };
+
+export function ContactFooter({ profile, year }: ContactFooterProps): ReactNode {
   const { name, email, linkedIn, github } = profile;
 
   return (
@@ -41,7 +43,9 @@ export function ContactFooter({ profile }: { profile: Profile }): ReactNode {
           <ContactRow label="GitHub" value={readableUrl(github)} href={github} />
         </ul>
         <div className="mt-14 flex flex-wrap items-center justify-between gap-x-space-5 text-meta font-normal text-dark-muted">
-          <p>{name}, 2026</p>
+          <p>
+            {name}, {year}
+          </p>
           <a
             href="#top"
             className="inline-flex min-h-11 items-center text-white underline underline-offset-4 hover:text-dark-accent"
