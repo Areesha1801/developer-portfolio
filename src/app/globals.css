@@ -78,6 +78,14 @@
   --spacing-space-9: 96px;
   --spacing-space-10: 136px;
 
+  /*
+   * Page widths where the layout changes: 681 and 1081px, in rem like the type sizes.
+   * Tailwind's own sm, md and lg are removed, so only the design's two exist.
+   */
+  --breakpoint-*: initial;
+  --breakpoint-tablet: 42.5625rem;
+  --breakpoint-desktop: 67.5625rem;
+
   /* Corners */
   --radius-control: 6px;
   --radius-chip: 4px;
@@ -100,15 +108,23 @@
   }
 }
 
+/* Content stops at 1240px. The side padding, 4% of the page width, is added outside that. */
+@utility page-width {
+  box-sizing: content-box;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 48px);
+}
+
 @layer base {
   body {
     @apply bg-bg font-sans text-body text-text;
   }
 
-  /* Shows which link or button the keyboard is on. */
+  /* Shows which link or button the keyboard is on. Dark areas set --focus-ring to white. */
   a:focus-visible,
   button:focus-visible {
-    outline: 3px solid var(--color-accent);
+    outline: 3px solid var(--focus-ring, var(--color-accent));
     outline-offset: 3px;
   }
 
