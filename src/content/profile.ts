@@ -1,12 +1,9 @@
-export type Profile = {
-  name: string;
-  github: string;
-  // Optional: the footer leaves a row out until its value is filled in.
-  email?: string;
-  linkedIn?: string;
-};
+import { profileSchema, type Profile } from "./schema";
 
-export const profile: Profile = {
+const content: Profile = {
   name: "Areesha Asif",
   github: "https://github.com/Areesha1801",
 };
+
+// "parse" checks the content and stops the tests and the build on a broken rule.
+export const profile: Profile = profileSchema.parse(content);
