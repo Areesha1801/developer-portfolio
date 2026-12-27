@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { Profile } from "@/content/profile";
+import type { Profile } from "@/content/schema";
 
 // "https://www.linkedin.com/in/example/" is shown as "linkedin.com/in/example".
 function readableUrl(url: string): string {
