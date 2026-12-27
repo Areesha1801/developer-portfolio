@@ -52,6 +52,7 @@ test.each([
     { repositories: [{ label: "Repository", url: "https://github.com/example/[REPO]" }] },
   ],
   ["demo", { demo: "https://example.com/[DEMO]" }],
+  ["image.src", { image: { src: "/images/[SCREENSHOT].png", alt: "The start screen" } }],
   ["image.alt", { image: { src: "/sample.png", alt: "[Describe the picture]" } }],
 ])("a bracketed placeholder in a project's %s is rejected", (place, change) => {
   expect(problems(projectSchema, { ...project, ...change })).toEqual([place]);
@@ -70,7 +71,10 @@ test.each([
   ["no https://", "github.com/example/sample"],
   ["not secure", "http://github.com/example/sample"],
   ["runs code", "javascript:alert(1)"],
+  // Browsers read this as a page on our own site, not as a link to GitHub.
+  ["no slashes", "https:github.com/example/sample"],
   ["another website", "https://example.com/example/sample"],
+  ["a lookalike website", "https://github.com.example.com/sample"],
   ["empty", ""],
 ])("a bad repository link is rejected: %s", (_reason, url) => {
   const repositories = [{ label: "Repository", url }];
@@ -84,6 +88,20 @@ test("a bad demo, GitHub or LinkedIn link is rejected", () => {
   expect(problems(profileSchema, { ...profile, linkedIn: "https://example.com/me" })).toEqual([
     "linkedIn",
   ]);
+});
+
+test.each(["", "name", "name@example", "mailto:name@example.com"])(
+  "a bad email address is rejected: %j",
+  (email) => {
+    expect(problems(profileSchema, { ...profile, email })).toEqual(["email"]);
+  },
+);
+
+test("text that is missing or only spaces is rejected", () => {
+  expect(problems(profileSchema, { ...profile, name: "  " })).toEqual(["name"]);
+  expect(problems(projectSchema, { ...project, title: "" })).toEqual(["title"]);
+  expect(problems(projectSchema, { ...project, summary: undefined })).toEqual(["summary"]);
+  expect(problems(projectSchema, { ...project, technologies: [] })).toEqual(["technologies"]);
 });
 
 test("two projects cannot share an address", () => {
@@ -108,8 +126,20 @@ test("an image without alt text is rejected", () => {
   expect(problems(projectSchema, { ...project, image: { src, alt: "  " } })).toEqual(["image.alt"]);
 });
 
+test.each([
+  ["no slash at the start", "images/sample.png"],
+  ["only a slash", "/"],
+  ["another website", "https://example.com/sample.png"],
+  ["another website without https:", "//example.com/sample.png"],
+])("an image that is not a file on this site is rejected: %s", (_reason, src) => {
+  const image = { src, alt: "The start screen" };
+
+  expect(problems(projectSchema, { ...project, image })).toEqual(["image.src"]);
+});
+
 test("a misspelled detail is rejected instead of quietly going missing", () => {
   const misspelled = { ...profile, linkedin: "https://www.linkedin.com/in/example/" };
 
   expect(profileSchema.safeParse(misspelled).success).toBe(false);
+  expect(projectSchema.safeParse({ ...project, demoLink: "x" }).success).toBe(false);
 });

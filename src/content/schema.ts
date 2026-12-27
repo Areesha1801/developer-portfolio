@@ -8,10 +8,14 @@ const text = z.string().trim().min(1, "Write some text").regex(noPlaceholder, pl
 
 // "hostname" is the pattern the link's website must match, and "website" names it in the message.
 function link(hostname: RegExp, website: string) {
-  return z
-    .url({ protocol: /^https$/, hostname, error: `Use a full https:// link to ${website}` })
-    .regex(noPlaceholder, placeholderMessage);
+  const error = `Use a full https:// link to ${website}`;
+
+  // z.url alone accepts "https:github.com/me", which browsers open as a page on our own site.
+  return text.regex(/^https:\/\//, error).pipe(z.url({ hostname, error }));
 }
+
+// One slash, then a name: "//example.com/a.png" would load from another website.
+const publicFile = text.regex(/^\/[^/\\]/, "Use the path of a file in public/, such as /images/app.png");
 
 const githubLink = link(/^github\.com$/, "github.com");
 
@@ -35,7 +39,7 @@ export const projectSchema = z.strictObject({
   repositories: z.array(z.strictObject({ label: text, url: githubLink })),
   demo: link(z.regexes.domain, "a website").optional(),
   // "src" is a file in public/, and "alt" describes it for people who cannot see it.
-  image: z.strictObject({ src: z.string().startsWith("/"), alt: text }).optional(),
+  image: z.strictObject({ src: publicFile, alt: text }).optional(),
 });
 
 export const projectsSchema = z.array(projectSchema).superRefine((projects, context) => {
